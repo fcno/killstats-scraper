@@ -1,0 +1,9 @@
+from typing import Protocol
+
+from playwright.sync_api import Page
+
+
+class Provider(Protocol):
+    def get_worlds(self, page: Page) -> list[tuple[str, str]]: ...
+    def select_world(self, page: Page, world_id: str) -> None: ...
+    def get_rows(self, page: Page) -> list[list[str]]: ...

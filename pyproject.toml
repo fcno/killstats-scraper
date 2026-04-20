@@ -1,0 +1,99 @@
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+exclude = '''
+/(
+    \.git
+  | \.venv
+  | venv
+  | __pycache__
+  | build
+  | dist
+  | migrations
+  | \.pytest_cache
+  | \.mypy_cache
+  | \.ruff_cache
+)/
+'''
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+# 🔥 IMPORTANTE: ruff usa exclude próprio
+exclude = [
+    ".git",
+    ".venv",
+    "venv",
+    "__pycache__",
+    "build",
+    "dist",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+]
+
+ignore = [
+    "E501",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["killstats_scraper"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+ignore_missing_imports = true
+
+disallow_untyped_defs = true
+disallow_untyped_calls = true
+
+warn_return_any = true
+warn_unused_ignores = true
+
+# 🔥 IMPORTANTE: mypy usa exclude com regex
+exclude = '''
+(?x)(
+    \.venv
+  | venv
+  | build
+  | dist
+  | tests
+  | __pycache__
+)
+'''
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version = "0.1.0"
+tag_format = "v$version"
+
+[project.scripts]
+killstats = "killstats_scraper.main:main"
+
+
+
+[project]
+name = "killstats-scraper"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.setuptools.packages.find]
+where = ["src"]
